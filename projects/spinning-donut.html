@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>enhanced-spinning-donut - Ilyes Samhi</title>
+  <meta name="description" content="Messing around with 3D ASCII graphics in the terminal in pure Python and NumPy.">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="../style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+  <script defer src="../js/site.js"></script>
+</head>
+<body>
+  <div id="vanta-bg" aria-hidden="true"></div>
+
+  <article class="article-wrap">
+    <div class="article-topbar">
+      <a href="../index.html">back</a>
+      <a href="https://github.com/otakilly/enhanced-spinning-donut">github.com/otakilly/enhanced-spinning-donut</a>
+    </div>
+
+    <header class="article-head">
+      <h1>the spinning donut</h1>
+      <p class="article-sub">Messing around with 3D ASCII graphics in the terminal.</p>
+      <p class="article-meta">Dec 2026 · pure python + numpy, no graphics library.</p>
+    </header>
+
+    <figure class="work-media" style="max-width: 24rem;" data-parallax>
+      <video muted loop playsinline autoplay preload="metadata" poster="../img/donut-spin.jpg" aria-label="Spinning ASCII torus rendered in a terminal" style="aspect-ratio: 1 / 1;">
+        <source src="../img/donut-spin.mp4" type="video/mp4">
+        <source src="../img/donut-spin.webm" type="video/webm">
+      </video>
+    </figure>
+
+    <div class="article-body">
+      <p>At first I just wanted to replicate the famous spinning donut, then I tried adding a few other shapes and pushed it a little further.</p>
+
+      <h2>what it does</h2>
+      <p>Four shapes built directly from their parametric equations: torus, cube, Möbius strip, and sphere. They alternate between full 3-axis rotation and a light sweep where the shape stays still while the light orbits around it. Between shapes, every sampled point interpolates in a straight line to its counterpart on the next surface.</p>
+      <p>The cycle rotates through four ASCII brightness palettes and three colour palettes (12 combinations total).</p>
+
+      <h2>how it works (roughly)</h2>
+      <ul>
+        <li>Every shape is sampled on a 2D grid of angles, giving a 3D point and an outward normal vector.</li>
+        <li>Back-facing points are culled using their normal; lighting follows Lambert's law (<code>I = I0 * cos(alpha)</code>) from the dot product between normal and light direction.</li>
+        <li>A z-buffer keeps only the closest point per terminal cell, and each point paints a 2x2 block so sparse regions do not show gaps (at the cost of slightly blockier shading).</li>
+      </ul>
+
+      <h2>things i learned doing this</h2>
+      <ul>
+        <li>How to take a parametric surface definition and turn it directly into vectorized NumPy code.</li>
+        <li>The Möbius strip was the only shape where the normal was not obvious: it came from the cross product of the two tangent vectors.</li>
+        <li>Terminal characters are roughly twice as tall as they are wide, which is why the y-axis gets halved in the projection. It took a while to figure out why everything looked stretched.</li>
+      </ul>
+
+      <p>The ANSI escape sequences (clearing the screen, hiding the cursor, 256-colour codes) were mostly picked up online; the part I focused on was the math and the rendering.</p>
+    </div>
+
+    <footer class="article-foot">
+      <a href="../index.html">home</a>
+      <a href="https://github.com/otakilly/enhanced-spinning-donut">source on github</a>
+    </footer>
+  </article>
+</body>
+</html>

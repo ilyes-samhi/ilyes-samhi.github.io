@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>tiny-cnn-fpga - Ilyes Samhi</title>
+  <meta name="description" content="Running a small quantized CNN on a real DE10-Lite FPGA board in Verilog.">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="../style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+  <script defer src="../js/site.js"></script>
+</head>
+<body>
+  <div id="vanta-bg" aria-hidden="true"></div>
+
+  <article class="article-wrap">
+    <div class="article-topbar">
+      <a href="../index.html">back</a>
+      <a href="https://github.com/otakilly/tiny-cnn-fpga">github.com/otakilly/tiny-cnn-fpga</a>
+    </div>
+
+    <header class="article-head">
+      <h1>putting my small CNN on an FPGA</h1>
+      <p class="article-sub">Running a small quantized CNN on a real DE10-Lite FPGA board and showing its predictions on the 7-segment displays.</p>
+      <p class="article-meta">Dec 2026 · pure python + numpy, verilog, quartus. no ml framework, no hls.</p>
+    </header>
+
+    <figure class="work-media" data-parallax>
+      <a href="../img/de10_correct_16_9-9.jpg" class="glightbox" data-description="DE10-Lite running CNN inference on image 16: true digit 9, predicted 9.">
+        <img src="../img/de10_correct_16_9-9.jpg" alt="DE10-Lite running CNN inference on image 16, true digit 9, predicted 9">
+      </a>
+    </figure>
+
+    <div class="article-body">
+      <p>After building a CNN from scratch in NumPy, I wanted to see what actually happens between a trained model and a real circuit. So I shrunk it with filter pruning and int8 quantization, rewrote its inference using integers only (because an FPGA has no floating point unit), and put it on a DE10-Lite board.</p>
+
+      <h2>what it does</h2>
+      <p>The network is as small as it gets: <code>28x28 -> conv 3x3 (6 filters) -> relu -> maxpool 2x2 -> dense 10 -> argmax</code>. No padding, one conv layer, nothing fancy.</p>
+      <p>On the Python side, it trains an 8-filter float32 network on MNIST, prunes 2 filters, fine-tunes for one epoch, quantizes everything to integers (<code>int8</code> weights, <code>int32</code> biases, <code>uint8</code> activations), and exports all weights and test images as <code>.mem</code> files.</p>
+      <p>On the DE10-Lite (Intel MAX 10), 50 real MNIST test images live in on-chip M9K BRAM. <code>KEY0</code> cycles through images 00 to 49 and shows the index and true label on the 7-segment displays; <code>KEY1</code> runs inference (~1.18 ms at 50 MHz) and fills in the predicted digit. <code>LEDR0</code> lights up when right, <code>LEDR1</code> when wrong.</p>
+
+      <div class="fig-grid">
+        <figure class="fig-card">
+          <a href="../img/de10_error_08_5-6.jpg" class="glightbox" data-description="Image 08: true 5, predicted 6. Hardware matches Python bit for bit.">
+            <img src="../img/de10_error_08_5-6.jpg" alt="DE10-Lite on image 08 predicting 6 for a 5, matching Python bit for bit">
+          </a>
+          <figcaption>image 08: true 5, predicted 6. seeing the board make the exact same mistake as python was the best sanity check.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <a href="../img/fig_single_digit_16.png" class="glightbox" data-description="Integer int32 logits on image 16 (no softmax at inference, just argmax).">
+            <img src="../img/fig_single_digit_16.png" alt="Integer logits for MNIST image 16">
+          </a>
+          <figcaption>int32 logits on image 16 (no softmax at inference, just argmax).</figcaption>
+        </figure>
+      </div>
+
+      <h2>results</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>model</th><th>mnist acc</th><th>params</th><th>memory</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>float32 (F=8)</td><td>96.26%</td><td>13 610</td><td>54.4 KB</td></tr>
+          <tr><td>pruned float32 (F=6)</td><td>90.03%</td><td>10 210</td><td>40.8 KB</td></tr>
+          <tr><td>pruned + fine-tuned + int8</td><td>96.63%</td><td>10 210</td><td>10.3 KB</td></tr>
+          <tr class="hl"><td>pure integer (FPGA)</td><td>96.62%</td><td>10 210</td><td>10.3 KB (5.3x)</td></tr>
+        </tbody>
+      </table>
+
+      <p>On the DE10-Lite (Quartus Prime Lite 19.1): <strong>1 978 / 49 760 logic elements (4%)</strong>, <strong>158 kbit M9K BRAM (9%)</strong>, <strong>6 / 288 DSP multipliers (2%)</strong>, and <strong>58 822 cycles per image</strong> (~1.18 ms at 50 MHz, Fmax ~65 MHz).</p>
+
+      <h2>things i learned doing this</h2>
+      <ul>
+        <li>A quantized network is not just int8 weights: the activations, the int32 biases, and the fixed-point rescaling <code>(acc * M1 + 2^(n1-1)) &gt;&gt; n1</code> between layers are where all the actual work is.</li>
+        <li>In Verilog, one unsigned operand silently turns a whole expression unsigned, so a pixel has to be cast to signed before multiplying by a signed weight.</li>
+        <li>On-chip M9K block RAMs take one cycle to answer, so the state machine needs a drain cycle at the end of each loop.</li>
+        <li>On MAX 10, forgetting to enable memory initialization (Single Image with ERAM in Quartus) turns weight and image ROMs into ~13 000 LUTs instead of M9K blocks. Enabling it dropped logic usage from 13 410 LEs down to 1 978 LEs.</li>
+        <li>External buttons arrive asynchronously to the 50 MHz clock, so they go through a 2-FF synchronizer before edge detection.</li>
+      </ul>
+
+      <h2>todo maybe</h2>
+      <ul>
+        <li>Parallel version with line buffers and a sliding 3x3 window so each pixel is only read once.</li>
+        <li>Stream live images from the PC over UART using a 3.3 V USB-serial adapter.</li>
+      </ul>
+    </div>
+
+    <footer class="article-foot">
+      <a href="../index.html">home</a>
+      <a href="https://github.com/otakilly/tiny-cnn-fpga">source on github</a>
+    </footer>
+  </article>
+</body>
+</html>
