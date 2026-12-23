@@ -1,0 +1,7 @@
+title: Ilyes Samhi
+description: Projects and notes on microelectronics, FPGAs, and the things I like.
+url: https://ilyes-samhi.github.io
+lang: en
+plugins: [jekyll-feed]
+permalink: /notes/:title.html
+exclude: [README.md]

@@ -35,13 +35,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.65;
-}
-
-.split,
-.article-wrap {
-  position: relative;
-  z-index: 1;
+  opacity: 0.85;
 }
 
 a {
@@ -56,6 +50,11 @@ a:hover {
   text-decoration-color: var(--link);
 }
 
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
 code {
   font-family: var(--mono);
   font-size: 0.86em;
@@ -66,6 +65,8 @@ code {
 
 /* Split layout */
 .split {
+  position: relative;
+  z-index: 1;
   max-width: 72rem;
   margin: 0 auto;
   display: grid;
@@ -169,9 +170,11 @@ code {
 }
 
 .ee-whisper {
+  font-family: var(--mono);
+  font-size: 0.72rem;
   color: var(--bg);
-  transition: color 0.35s ease;
-  user-select: all;
+  user-select: text;
+  transition: color 0.3s ease;
 }
 
 .ee-whisper:hover {
@@ -191,6 +194,7 @@ code {
 }
 
 .section-title {
+  font-weight: 400;
   font-size: 0.86rem;
   color: var(--muted);
   margin: 0 0 1.5rem;
@@ -213,12 +217,6 @@ code {
   display: block;
   width: 100%;
   height: auto;
-  will-change: transform;
-}
-
-.work-featured .work-media img {
-  max-height: 25rem;
-  object-fit: cover;
 }
 
 .media-cap {
@@ -333,13 +331,6 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-.list-title {
-  font-size: 1rem;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 0.1rem;
-}
-
 .list-link {
   font-size: 1.05rem;
   font-weight: 600;
@@ -355,6 +346,8 @@ code {
 
 /* Article pages */
 .article-wrap {
+  position: relative;
+  z-index: 1;
   max-width: 43rem;
   margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
@@ -364,6 +357,8 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
   margin-bottom: 2.5rem;
   font-family: var(--mono);
   font-size: 0.8rem;
@@ -377,6 +372,12 @@ code {
 
 .article-topbar a:hover {
   color: var(--link);
+}
+
+.article-topbar .rail-nav {
+  flex-direction: row;
+  gap: 1.1rem;
+  flex-wrap: wrap;
 }
 
 .article-head h1 {
@@ -477,13 +478,20 @@ code {
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 0.82rem;
   color: var(--muted);
 }
 
-/* Game cards grid in things-i-like */
+.article-foot-links {
+  display: flex;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+/* Game cards grid on about page */
 .media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -528,18 +536,23 @@ code {
 /* Responsive */
 @media (max-width: 920px) {
   .split {
-    grid-template-columns: 1fr;
-    gap: 0;
+    display: flex;
+    flex-direction: column;
     padding: 0 1.5rem;
   }
 
   .rail {
-    position: static;
-    height: auto;
+    display: contents;
+  }
+
+  .rail-top {
     padding: 2.25rem 0 1.75rem;
-    border-right: 0;
     border-bottom: 1px solid var(--line);
-    gap: 1.5rem;
+  }
+
+  .rail-bottom {
+    order: 3;
+    padding-bottom: 3rem;
   }
 
   .rail-nav {
@@ -549,7 +562,7 @@ code {
   }
 
   .content {
-    padding: 2.25rem 0 4rem;
+    padding: 2.25rem 0;
   }
 }
 

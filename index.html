@@ -1,121 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Ilyes Samhi</title>
-  <meta name="description" content="Personal site of Ilyes Samhi. Microelectronics, FPGAs, projects, and notes.">
-  <link rel="canonical" href="https://ilyes-samhi.github.io/">
-  <meta name="theme-color" content="#111214">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ilyes Samhi">
-  <meta property="og:title" content="Ilyes Samhi">
-  <meta property="og:description" content="Microelectronics student at Polytech Montpellier. FPGAs, digital circuits, projects and notes.">
-  <meta property="og:url" content="https://ilyes-samhi.github.io/">
-  <meta property="og:image" content="https://ilyes-samhi.github.io/img/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
-  <link rel="stylesheet" href="style.css">
-
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
-  <script defer src="js/site.js"></script>
-</head>
-<body>
-  <div id="vanta-bg" aria-hidden="true"></div>
-
-  <div class="split">
-    <aside class="rail">
-      <div class="rail-top">
-        <h1>Ilyes Samhi</h1>
-        <p class="place">Montpellier, France</p>
-        <p class="bio">Hi, I'm Ilyes. I study microelectronics in Montpellier. I like FPGAs, digital circuits, books, games, anime and films.</p>
-        <p class="now-text">Right now: exams until late January, brushing up on C++.</p>
-
-        <nav class="rail-nav" aria-label="Sections">
-          <a href="#projects">projects</a>
-          <a href="#notes">notes</a>
-          <a href="resume/CV_Ilyes_Samhi_FPGA.pdf" target="_blank" rel="noopener">resume</a>
-        </nav>
+---
+layout: default
+---
+<div class="split">
+  <aside class="rail">
+    <div class="rail-top">
+      <h1>Ilyes Samhi</h1>
+      <p class="place">Montpellier, France</p>
+      <p class="bio">Hi, I'm Ilyes. I'm a 3rd-year microelectronics and automatic control student at Polytech Montpellier. I'm getting into FPGAs and digital circuits, and I also like books, games, anime and films.</p>
+      <p class="now-text">Right now: exams until late January, brushing up on C++, reading Lord of the Mysteries.</p>
+      {% include nav.html %}
+    </div>
+    <div class="rail-bottom">
+      <p class="contact-note">Always open to opportunities, advice, feedback or suggestions. Feel free to reach out.</p>
+      <a href="mailto:ilyes.samhi@etu.umontpellier.fr">ilyes.samhi@etu.umontpellier.fr</a>
+      <a href="https://github.com/otakilly">github.com/otakilly</a>
+      <a href="https://www.linkedin.com/in/ilyes-samhi/">linkedin.com/in/ilyes-samhi</a>
+      <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+      <div class="rail-foot">
+        <span class="ee" title="he who larpeth most">© <span id="year">2026</span></span>
       </div>
+    </div>
+  </aside>
+  <main class="content">
+    <section class="section-block" id="projects">
+      <h2 class="section-title">projects</h2>
+      {% include projects.html %}
+    </section>
 
-      <div class="rail-bottom" id="contact">
-        <p class="contact-note">Always open to opportunities, advice, feedback or suggestions. Feel free to reach out.</p>
-        <a href="mailto:ilyes.samhi@etu.umontpellier.fr">ilyes.samhi@etu.umontpellier.fr</a>
-        <a href="https://github.com/otakilly">github.com/otakilly</a>
-        <a href="https://www.linkedin.com/in/ilyes-samhi/">linkedin.com/in/ilyes-samhi</a>
-        <div class="rail-foot">
-          <span class="ee" title="he who larpeth most">© <span id="year">2026</span></span>
-        </div>
-      </div>
-    </aside>
-
-    <main class="content">
-      <section class="section-block" id="projects">
-        <p class="section-title">projects</p>
-
-        <article class="work-featured">
-          <figure class="work-media" data-parallax>
-            <a href="img/de10_error_08_5-6.jpg" class="glightbox" data-description="DE10-Lite FPGA on MNIST image 08: true 5, predicted 6. Python makes the exact same mistake.">
-              <img src="img/de10_error_08_5-6.jpg" alt="DE10-Lite FPGA board showing image 08: a 5 read as a 6" loading="lazy">
-            </a>
-          </figure>
-          <p class="media-cap">my board reading a 5 as a 6. python makes the exact same mistake, which was the best sanity check.</p>
-          <h2 class="work-title"><a href="projects/tiny-cnn-fpga.html">tiny-cnn-fpga</a></h2>
-          <p class="work-text">Built a small CNN from scratch in NumPy, shrunk it down to int8, and wrote the Verilog to run it on a real DE10-Lite FPGA. No PyTorch, no HLS, predictions on the 7-segment displays.</p>
-          <p class="work-note-small">96.62% mnist · 5.3x smaller · 1 978 LEs (4%) · 6 DSPs · ~1.18 ms @ 50 MHz</p>
-          <div class="work-links">
-            <a href="projects/tiny-cnn-fpga.html">read notes</a>
-            <a href="https://github.com/otakilly/tiny-cnn-fpga">github</a>
-          </div>
-        </article>
-
-        <article class="work-side">
-          <figure class="work-media" data-parallax>
-            <video muted loop playsinline autoplay preload="metadata" poster="img/donut-spin.jpg" aria-label="Spinning ASCII torus rendered in a terminal" style="aspect-ratio: 1 / 1;">
-              <source src="img/donut-spin.mp4" type="video/mp4">
-              <source src="img/donut-spin.webm" type="video/webm">
-            </video>
-          </figure>
+    <section class="section-block" id="notes">
+      <h2 class="section-title">notes</h2>
+      <ul class="list-clean">
+        {% for p in site.posts %}
+        <li>
+          <span class="list-date">{{ p.date | date: "%b %Y" }}</span>
           <div>
-            <h2 class="work-title"><a href="projects/spinning-donut.html">enhanced-spinning-donut</a></h2>
-            <p class="work-text">Wanted to replicate the spinning donut in the terminal, ended up adding a cube, a sphere and a Möbius strip that morph into each other. Pure Python and NumPy, no graphics library.</p>
-            <p class="work-note-small">python, numpy, 3d parametric surfaces, ascii</p>
-            <div class="work-links">
-              <a href="projects/spinning-donut.html">read notes</a>
-              <a href="https://github.com/otakilly/enhanced-spinning-donut">github</a>
-            </div>
+            <a class="list-link" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+            <p class="list-desc">{{ p.description }}</p>
           </div>
-        </article>
-
-        <div class="coming">
-          <p class="coming-title">coming up (eventually)</p>
-          <ul>
-            <li>A faster, streaming v2 of <code>tiny-cnn-fpga</code> on the DE10-Lite.</li>
-            <li>A small game somewhere on this site (probably Tetris), once exams are over.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section-block" id="notes">
-        <p class="section-title">notes</p>
-        <ul class="list-clean">
-          <li>
-            <span class="list-date">Dec 2026</span>
-            <div>
-              <a class="list-link" href="writing/who-i-am.html">who i am</a>
-              <p class="list-desc">A less formal intro, plus the games, films, anime and books I like.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-    </main>
-  </div>
-</body>
-</html>
+        </li>
+        {% endfor %}
+        <li>
+          <span class="list-date">Dec 2026</span>
+          <div>
+            <a class="list-link" href="{{ '/about.html' | relative_url }}">who i am</a>
+            <p class="list-desc">A less formal intro, plus the games, films, anime and books I like.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>

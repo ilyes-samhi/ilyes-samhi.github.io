@@ -1,0 +1,41 @@
+<article class="work-featured">
+  <figure class="work-media" data-parallax>
+    <a href="{{ '/img/de10_error_08_5-6.jpg' | relative_url }}" class="glightbox" data-description="DE10-Lite FPGA on MNIST image 08: true 5, predicted 6. Python makes the exact same mistake.">
+      <img src="{{ '/img/de10_error_08_5-6.jpg' | relative_url }}" alt="DE10-Lite FPGA board showing image 08: a 5 read as a 6" loading="lazy">
+    </a>
+  </figure>
+  <p class="media-cap">my board reading a 5 as a 6. python makes the exact same mistake, which was the best sanity check.</p>
+  <h2 class="work-title"><a href="{{ '/projects/tiny-cnn-fpga.html' | relative_url }}">tiny-cnn-fpga</a></h2>
+  <p class="work-text">Built a small CNN from scratch in NumPy, shrunk it down to int8, and wrote the Verilog to run it on a real DE10-Lite FPGA. No PyTorch, no HLS, predictions on the 7-segment displays.</p>
+  <p class="work-note-small">96.62% mnist · 5.3x smaller · 1 978 LEs (4%) · 6 DSPs · ~1.18 ms @ 50 MHz</p>
+  <div class="work-links">
+    <a href="{{ '/projects/tiny-cnn-fpga.html' | relative_url }}">read notes</a>
+    <a href="https://github.com/otakilly/tiny-cnn-fpga">github</a>
+  </div>
+</article>
+
+<article class="work-side">
+  <figure class="work-media" data-parallax>
+    <video muted loop playsinline autoplay preload="metadata" poster="{{ '/img/donut-spin.jpg' | relative_url }}" aria-label="Spinning ASCII torus rendered in a terminal" style="aspect-ratio: 1 / 1;">
+      <source src="{{ '/img/donut-spin.mp4' | relative_url }}" type="video/mp4">
+      <source src="{{ '/img/donut-spin.webm' | relative_url }}" type="video/webm">
+    </video>
+  </figure>
+  <div>
+    <h2 class="work-title"><a href="{{ '/projects/spinning-donut.html' | relative_url }}">enhanced-spinning-donut</a></h2>
+    <p class="work-text">Wanted to replicate the spinning donut in the terminal, ended up adding a cube, a sphere and a Möbius strip that morph into each other. Pure Python and NumPy, no graphics library.</p>
+    <p class="work-note-small">python, numpy, 3d parametric surfaces, ascii</p>
+    <div class="work-links">
+      <a href="{{ '/projects/spinning-donut.html' | relative_url }}">read notes</a>
+      <a href="https://github.com/otakilly/enhanced-spinning-donut">github</a>
+    </div>
+  </div>
+</article>
+
+<div class="coming">
+  <p class="coming-title">coming up (eventually)</p>
+  <ul>
+    <li>A faster, streaming v2 of <code>tiny-cnn-fpga</code> on the DE10-Lite.</li>
+    <li>A small game somewhere on this site (probably Tetris), once exams are over.</li>
+  </ul>
+</div>

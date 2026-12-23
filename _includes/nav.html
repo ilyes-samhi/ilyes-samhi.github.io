@@ -1,0 +1,5 @@
+<nav class="rail-nav" aria-label="Main">
+  <a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url contains "/projects/" or page.url contains "/notes/" %} class="is-active"{% endif %}>projects &amp; notes</a>
+  <a href="{{ '/about.html' | relative_url }}"{% if page.url contains "/about" %} class="is-active"{% endif %}>about</a>
+  <a href="{{ '/resume/CV_Ilyes_Samhi_FPGA.pdf' | relative_url }}" target="_blank" rel="noopener">resume</a>
+</nav>
